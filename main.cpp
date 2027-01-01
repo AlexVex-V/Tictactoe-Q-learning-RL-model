@@ -67,6 +67,18 @@ typedef struct insertion_box {
     bool selected;
 } insertion_box;
 
+menu_button make_menu_button(Vector2 position, Vector2 size, const char* text, int font_size, Color box_color, Color text_color) {
+    menu_button button;
+    button.size = size;
+    button.position = position;
+    button.text = text;
+    button.font_size = font_size;
+    button.box_color = box_color;
+    button.text_color = text_color;
+
+    return button;
+}
+
 void DrawCircleOnSquare(selection_square square, float thick) {
     // DrawCircleLines(square.position.x + square.size.x/2, square.position.y + square.size.y/2, static_cast<float>(square.size.x / 2 - 10), square.Ocolor);
     DrawCircle(square.position.x + square.size.x/2, square.position.y + square.size.y/2, static_cast<float>(square.size.x / 2 - 10), square.Ocolor);
@@ -118,46 +130,50 @@ int main() {
     InitWindow(window_width, window_height, "RL model for tic-tac-toe");
 
     // Initialize menu buttons
-    menu_button play_button{ 0 };
-    menu_button explore_button{ 0 };
-    menu_button train_model_button{ 0 };
-    menu_button pick_player_1_button{ 0 };
-    menu_button pick_player_2_button{ 0 };
-
-    play_button.size = (Vector2){ 1000, 100 };
-    play_button.position = (Vector2){ window_width / 2.0f - (play_button.size.x)/2.0f, window_height / 2.0f - (play_button.size.y)/2 };
-    play_button.text = "PLAY MODEL";
-    play_button.font_size = 80;
-    play_button.box_color = LIGHTGRAY;
-    play_button.text_color = BLACK;
-
-    explore_button.size = (Vector2){ 1000, 100 };
-    explore_button.position = (Vector2){ window_width / 2.0f - (explore_button.size.x)/2.0f, window_height / 2.0f + 70 };
-    explore_button.text = "EXPLORE Q-TABLE";
-    explore_button.font_size = 80;
-    explore_button.box_color = LIGHTGRAY;
-    explore_button.text_color = BLACK;
-
-    train_model_button.size = (Vector2){ 800, 100 };
-    train_model_button.position = (Vector2){ window_width / 2.0f - 550, window_height / 2.0f + 250 };
-    train_model_button.text = "TRAIN MODEL";
-    train_model_button.font_size = 80;
-    train_model_button.box_color = LIGHTGRAY;
-    train_model_button.text_color = BLACK;
-
-    pick_player_1_button.size = (Vector2){ 1000, 100 };
-    pick_player_1_button.position = (Vector2){ window_width / 2.0f - (pick_player_1_button.size.x)/2.0f, window_height / 2.0f - (pick_player_1_button.size.y)/2.0f - 10 };
-    pick_player_1_button.text = "PLAYER 1";
-    pick_player_1_button.font_size = 80;
-    pick_player_1_button.box_color = LIGHTGRAY;
-    pick_player_1_button.text_color = BLACK;
-
-    pick_player_2_button.size = (Vector2){ 1000, 100 };
-    pick_player_2_button.position = (Vector2){ window_width / 2.0f - (pick_player_1_button.size.x)/2.0f, window_height / 2.0f + (pick_player_1_button.size.y)/2.0f + 10 };
-    pick_player_2_button.text = "PLAYER 2";
-    pick_player_2_button.font_size = 80;
-    pick_player_2_button.box_color = LIGHTGRAY;
-    pick_player_2_button.text_color = BLACK;
+    Vector2 play_size{ 1000, 100 };
+    menu_button play_button = make_menu_button(
+        Vector2{ window_width / 2.0f - play_size.x / 2, window_height / 2.0f - play_size.y / 2 },
+        play_size,
+        "PLAY MODEL",
+        80,
+        LIGHTGRAY,
+        BLACK
+    );
+    Vector2 explore_size{ 1000, 100 };
+    menu_button explore_button = make_menu_button(
+        (Vector2){ window_width / 2.0f - (explore_size.x)/2.0f, window_height / 2.0f + 70 },
+        explore_size,
+        "EXPLORE Q-TABLE",
+        80,
+        LIGHTGRAY,
+        BLACK
+    );
+    menu_button train_model_button = make_menu_button(
+        (Vector2){ window_width / 2.0f - 550, window_height / 2.0f + 250 },
+        (Vector2){ 800, 100 },
+        "TRAIN MODEL",
+        80,
+        LIGHTGRAY,
+        BLACK
+    );
+    Vector2 pick_player_1_size{ 1000, 100 };
+    menu_button pick_player_1_button = make_menu_button(
+        (Vector2){ window_width / 2.0f - (pick_player_1_size.x)/2.0f, window_height / 2.0f - (pick_player_1_size.y)/2.0f - 10 },
+        pick_player_1_size,
+        "PLAYER 1",
+        80,
+        LIGHTGRAY,
+        BLACK
+    );
+    Vector2 pick_player_2_size{ 1000, 100 };
+    menu_button pick_player_2_button = make_menu_button(
+        (Vector2){ window_width / 2.0f - (pick_player_2_size.x)/2.0f, window_height / 2.0f + (pick_player_2_size.y)/2.0f + 10 },
+        pick_player_2_size,
+        "PLAYER 2",
+        80,
+        LIGHTGRAY,
+        BLACK
+    );
 
     insertion_box insert_iterations{ 0 };
     insertion_box insert_learning_rate{ 0 };
